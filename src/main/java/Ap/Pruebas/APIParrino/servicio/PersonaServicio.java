@@ -34,7 +34,8 @@ public class PersonaServicio implements IPersonaServicio{
         if (existente!= null){
             existente.setNombre(persona.getNombre()) ;
             existente.setEdad(persona.getEdad());
-           existente= personaRepo.save(persona);
+            existente= personaRepo.save(persona);
+
 
         }
         return existente;
@@ -42,6 +43,10 @@ public class PersonaServicio implements IPersonaServicio{
 
     @Override
     public void eliminarPersona(Long id) {
-    personaRepo.deleteById(id);
+        System.out.println("Existe antes: " + personaRepo.existsById(id));
+
+        personaRepo.deleteById(id);
+
+        System.out.println("Existe después: " + personaRepo.existsById(id));
     }
 }
